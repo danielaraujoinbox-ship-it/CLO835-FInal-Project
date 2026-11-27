@@ -1,0 +1,96 @@
+
+# Tenant A Role
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: tenant-dev
+  namespace: tenant-__STUDENT_ID__-a
+rules:
+  - apiGroups: [""]
+    resources: ["pods", "services", "configmaps"]
+    verbs: ["get", "list", "watch", "create", "delete"]
+  - apiGroups: ["apps"]
+    resources: ["deployments"]
+    verbs: ["get", "list", "watch", "create", "delete"]
+  - apiGroups: [""]
+    resources: ["secrets"]
+    verbs: ["get", "list"]
+---
+# Tenant A RoleBinding
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: tenant-dev-binding
+  namespace: tenant-__STUDENT_ID__-a
+subjects:
+  - kind: ServiceAccount
+    name: dev-a
+    namespace: tenant-__STUDENT_ID__-a
+roleRef:
+  kind: Role
+  name: tenant-dev
+  apiGroup: rbac.authorization.k8s.io
+---
+# Tenant B Role
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: tenant-dev
+  namespace: tenant-__STUDENT_ID__-b
+rules:
+  - apiGroups: [""]
+    resources: ["pods", "services", "configmaps"]
+    verbs: ["get", "list", "watch", "create", "delete"]
+  - apiGroups: ["apps"]
+    resources: ["deployments"]
+    verbs: ["get", "list", "watch", "create", "delete"]
+  - apiGroups: [""]
+    resources: ["secrets"]
+    verbs: ["get", "list"]
+---
+# Tenant B RoleBinding
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: tenant-dev-binding
+  namespace: tenant-__STUDENT_ID__-b
+subjects:
+  - kind: ServiceAccount
+    name: dev-b
+    namespace: tenant-__STUDENT_ID__-b
+roleRef:
+  kind: Role
+  name: tenant-dev
+  apiGroup: rbac.authorization.k8s.io
+---
+# Tenant C Role
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: tenant-dev
+  namespace: tenant-__STUDENT_ID__-c
+rules:
+  - apiGroups: [""]
+    resources: ["pods", "services", "configmaps"]
+    verbs: ["get", "list", "watch", "create", "delete"]
+  - apiGroups: ["apps"]
+    resources: ["deployments"]
+    verbs: ["get", "list", "watch", "create", "delete"]
+  - apiGroups: [""]
+    resources: ["secrets"]
+    verbs: ["get", "list"]
+---
+# Tenant C RoleBinding
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: tenant-dev-binding
+  namespace: tenant-__STUDENT_ID__-c
+subjects:
+  - kind: ServiceAccount
+    name: dev-c
+    namespace: tenant-__STUDENT_ID__-c
+roleRef:
+  kind: Role
+  name: tenant-dev
+  apiGroup: rbac.authorization.k8s.io

@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: tenant-__STUDENT_ID__-a
+  labels:
+    owner: "__STUDENT_ID__"
+    tenant: a
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: tenant-__STUDENT_ID__-b
+  labels:
+    owner: "__STUDENT_ID__"
+    tenant: b
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: tenant-__STUDENT_ID__-c
+  labels:
+    owner: "__STUDENT_ID__"
+    tenant: c

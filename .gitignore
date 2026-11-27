@@ -1,0 +1,3 @@
+kubeconfigs/
+*.kubeconfig
+*.token
