@@ -1,0 +1,48 @@
+
+# Tenant A LimitRange
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: limits-a
+  namespace: tenant-__STUDENT_ID__-a
+spec:
+  limits:
+    - type: Container
+      defaultRequest:
+        cpu: 100m
+        memory: 64Mi
+      default:
+        cpu: 200m
+        memory: 128Mi
+---
+# Tenant B LimitRange
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: limits-b
+  namespace: tenant-__STUDENT_ID__-b
+spec:
+  limits:
+    - type: Container
+      defaultRequest:
+        cpu: 100m
+        memory: 64Mi
+      default:
+        cpu: 200m
+        memory: 128Mi
+---
+# Tenant C LimitRange
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: limits-c
+  namespace: tenant-__STUDENT_ID__-c
+spec:
+  limits:
+    - type: Container
+      defaultRequest:
+        cpu: 100m
+        memory: 64Mi
+      default:
+        cpu: 200m
+        memory: 128Mi

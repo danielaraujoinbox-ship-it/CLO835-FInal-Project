@@ -1,0 +1,90 @@
+
+# Tenant A Secret
+apiVersion: v1
+kind: Secret
+metadata:
+  name: secret-__STUDENT_ID__-a
+  namespace: tenant-__STUDENT_ID__-a
+type: Opaque
+stringData:
+  owner: "__STUDENT_ID__-tenant-a"
+---
+# Tenant A Deployment
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-__STUDENT_ID__
+  namespace: tenant-__STUDENT_ID__-a
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      labels:
+        app: web
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:1.27
+---
+# Tenant B Secret
+apiVersion: v1
+kind: Secret
+metadata:
+  name: secret-__STUDENT_ID__-b
+  namespace: tenant-__STUDENT_ID__-b
+type: Opaque
+stringData:
+  owner: "__STUDENT_ID__-tenant-b"
+---
+# Tenant B Deployment
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-__STUDENT_ID__
+  namespace: tenant-__STUDENT_ID__-b
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      labels:
+        app: web
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:1.27
+---
+# Tenant C Secret
+apiVersion: v1
+kind: Secret
+metadata:
+  name: secret-__STUDENT_ID__-c
+  namespace: tenant-__STUDENT_ID__-c
+type: Opaque
+stringData:
+  owner: "__STUDENT_ID__-tenant-c"
+---
+# Tenant C Deployment
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-__STUDENT_ID__
+  namespace: tenant-__STUDENT_ID__-c
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      labels:
+        app: web
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:1.27

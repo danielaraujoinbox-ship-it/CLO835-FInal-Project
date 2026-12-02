@@ -1,0 +1,44 @@
+# Tenant A ResourceQuota
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: quota-a
+  namespace: tenant-__STUDENT_ID__-a
+spec:
+  hard:
+    requests.cpu: "500m"
+    requests.memory: 512Mi
+    limits.cpu: "1"
+    limits.memory: 1Gi
+    pods: "5"
+    secrets: "5"
+---
+# Tenant B ResourceQuota
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: quota-b
+  namespace: tenant-__STUDENT_ID__-b
+spec:
+  hard:
+    requests.cpu: "1000m"
+    requests.memory: 1024Mi
+    limits.cpu: "2"
+    limits.memory: 2Gi
+    pods: "10"
+    secrets: "10"
+---
+# Tenant C ResourceQuota
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: quota-c
+  namespace: tenant-__STUDENT_ID__-c
+spec:
+  hard:
+    requests.cpu: "250m"
+    requests.memory: 256Mi
+    limits.cpu: "500m"
+    limits.memory: 512Mi
+    pods: "2"
+    secrets: "2"
