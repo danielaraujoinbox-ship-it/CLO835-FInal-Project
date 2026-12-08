@@ -19,8 +19,7 @@ for t in a b c; do
     for target in a b c; do
         TARGET_NS="tenant-${STUDENT_ID}-${target}"
 
-        RESULT=$(kubectl auth can-i get secrets \   
-            -n "$TARGET_NS" --as="$USER" 2>&1) || true
+        RESULT=$(kubectl auth can-i get secrets -n "$TARGET_NS" --as="$USER" 2>&1) || true
 
         if [[ "$RESULT" != "yes" && "$RESULT" != "no" ]]; then
             echo "Authorization check failed: $RESULT" >&2
