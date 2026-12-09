@@ -1,0 +1,4 @@
+Developer    Tenant A   Tenant B   Tenant C  
+dev-a        yes        no         no        
+dev-b        no         yes        no        
+dev-c        no         no         yes       

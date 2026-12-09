@@ -1,0 +1,68 @@
+No kind clusters found.
+Creating cluster "multitenant-108142266" ...
+ • Ensuring node image (kindest/node:v1.37.0) 🖼️  ...
+ ✓ Ensuring node image (kindest/node:v1.37.0) 🖼️
+ • Preparing nodes 📦 📦 📦   ...
+ ✓ Preparing nodes 📦 📦 📦 
+ • Writing configuration 📜  ...
+ ✓ Writing configuration 📜
+ • Starting control-plane 🕹️  ...
+ ✓ Starting control-plane 🕹️
+ • Installing CNI 🔌  ...
+ ✓ Installing CNI 🔌
+ • Installing StorageClass 💾  ...
+ ✓ Installing StorageClass 💾
+ • Joining worker nodes 🚜  ...
+ ✓ Joining worker nodes 🚜
+Set kubectl context to "kind-multitenant-108142266"
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-multitenant-108142266
+
+Not sure what to do next? 😅  Check out https://kind.sigs.k8s.io/docs/user/quick-start/
+Switched to context "kind-multitenant-108142266".
+namespace/tenant-108142266-a created
+namespace/tenant-108142266-b created
+namespace/tenant-108142266-c created
+serviceaccount/dev-a created
+serviceaccount/dev-b created
+serviceaccount/dev-c created
+role.rbac.authorization.k8s.io/tenant-dev created
+rolebinding.rbac.authorization.k8s.io/tenant-dev-binding created
+role.rbac.authorization.k8s.io/tenant-dev created
+rolebinding.rbac.authorization.k8s.io/tenant-dev-binding created
+role.rbac.authorization.k8s.io/tenant-dev created
+rolebinding.rbac.authorization.k8s.io/tenant-dev-binding created
+resourcequota/quota-a created
+resourcequota/quota-b created
+resourcequota/quota-c created
+limitrange/limits-a created
+limitrange/limits-b created
+limitrange/limits-c created
+secret/secret-108142266-a created
+deployment.apps/web-108142266 created
+secret/secret-108142266-b created
+deployment.apps/web-108142266 created
+secret/secret-108142266-c created
+deployment.apps/web-108142266 created
+Waiting for deployment "web-108142266" rollout to finish: 0 of 2 updated replicas are available...
+Waiting for deployment "web-108142266" rollout to finish: 1 of 2 updated replicas are available...
+deployment "web-108142266" successfully rolled out
+Waiting for deployment "web-108142266" rollout to finish: 1 of 2 updated replicas are available...
+deployment "web-108142266" successfully rolled out
+deployment "web-108142266" successfully rolled out
+Created kubeconfigs/tenant-a.kubeconfig
+Created kubeconfigs/tenant-b.kubeconfig
+Created kubeconfigs/tenant-c.kubeconfig
+NAME                 STATUS   AGE
+tenant-108142266-a   Active   28s
+tenant-108142266-b   Active   28s
+tenant-108142266-c   Active   28s
+Developer    Tenant A   Tenant B   Tenant C  
+dev-a        yes        no         no        
+dev-b        no         yes        no        
+dev-c        no         no         yes       
+
+real	1m25.225s
+user	0m1.127s
+sys	0m2.199s
